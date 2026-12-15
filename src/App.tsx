@@ -50,10 +50,30 @@ const customerTabs = [
   { id: 'profile', label: '我的', icon: 'user' },
 ] as const
 
-function TabBar({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
+const roleTabs: Record<RoleId, readonly { id: string; label: string; icon: string }[]> = {
+  customer: customerTabs,
+  staff: [
+    { id: 'board', label: '预约', icon: 'calendar' },
+    { id: 'fives', label: '5S', icon: 'check' },
+    { id: 'transfer', label: '调货', icon: 'truck' },
+    { id: 'schedule', label: '排班', icon: 'clock' },
+    { id: 'leave', label: '请假', icon: 'file' },
+    { id: 'sales', label: '业绩', icon: 'chart' },
+  ],
+  manager: [
+    { id: 'mstats', label: '数据', icon: 'chart' },
+    { id: 'supplies', label: '耗材设备', icon: 'box' },
+  ],
+  hq: [
+    { id: 'hqdash', label: '看板', icon: 'chart' },
+    { id: 'campaign', label: '活动', icon: 'mega' },
+  ],
+}
+
+function TabBar({ active, onSelect, items }: { active: string; onSelect: (id: string) => void; items: readonly { id: string; label: string; icon: string }[] }) {
   return (
     <div className="z-20 flex border-t border-neutral-200/70 bg-white/95 pb-1.5 pt-1 backdrop-blur-md">
-      {customerTabs.map((t) => {
+      {items.map((t) => {
         const on = active === t.id
         return (
           <button key={t.id} onClick={() => onSelect(t.id)} className={`relative flex flex-1 flex-col items-center gap-0.5 py-1.5 transition-colors ${on ? 'text-teal-700' : 'text-neutral-400'}`}>
@@ -92,9 +112,10 @@ function ScreenView({ id, go }: { id: string; go: (s: string) => void }) {
 export default function App() {
   const [role, setRole] = useState<RoleId>('customer')
   const [screen, setScreen] = useState('home')
+  const [roleMenu, setRoleMenu] = useState(false)
   const go = (s: string) => setScreen(s)
   const switchRole = (r: RoleId) => { setRole(r); setScreen(screens[r][0].id) }
-  const showTabBar = role === 'customer' && screen !== 'product'
+  const showTabBar = !(role === 'customer' && screen === 'product')
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#ebe8e2] text-neutral-900" style={{ fontFamily: '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' }}>
@@ -138,7 +159,7 @@ export default function App() {
         </aside>
 
         {/* 手机框 */}
-        <PhoneFrame viewKey={`${role}-${screen}`} footer={showTabBar ? <TabBar active={screen} onSelect={setScreen} /> : undefined}>
+        <PhoneFrame viewKey={`${role}-${screen}`} footer={showTabBar ? <TabBar active={screen} onSelect={setScreen} items={roleTabs[role]} /> : undefined}>
           <ScreenView id={screen} go={go} />
         </PhoneFrame>
 
@@ -153,6 +174,23 @@ export default function App() {
           </div>
         </aside>
       </main>
+
+      {/* 移动端角色切换浮钮 */}
+      <div className="fixed bottom-24 right-4 z-50 hidden flex-col items-end max-md:flex">
+        {roleMenu && (
+          <div className="mb-2.5 space-y-1.5">
+            {roles.map((r) => (
+              <button key={r.id} onClick={() => { switchRole(r.id); setRoleMenu(false) }}
+                className={`block w-full rounded-full px-4 py-2 text-right text-[12px] font-semibold shadow-lg ${role === r.id ? 'bg-teal-700 text-white' : 'bg-white text-neutral-600'}`}>
+                {r.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <button onClick={() => setRoleMenu(!roleMenu)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#282b29] text-[#b8e0d8] shadow-xl shadow-neutral-900/30">
+          <Icon name="grid" className="h-5 w-5" />
+        </button>
+      </div>
     </div>
   )
 }
