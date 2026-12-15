@@ -98,17 +98,27 @@ const zones = [
 ]
 
 export function FiveSScreen() {
-  const [photos, setPhotos] = useState<Record<string, boolean>>({ 营业台面与展柜: true, 验光室: true, 橱窗与门头: true })
+  const [photos, setPhotos] = useState<Record<string, string>>({ 营业台面与展柜: '小王', 验光室: '我', 橱窗与门头: '阿芳' })
   const [sent, setSent] = useState(false)
   const doneCount = zones.filter((z) => photos[z.name]).length
   return (
     <div className="pb-6">
       <StaffHeader title="5S 清洁打卡" sub="东城万达店 · 每日闭店前完成 · 店长次日复核" />
 
+      {/* 全店共享说明 */}
+      <div className="mx-4 mt-4 flex items-center gap-2.5 rounded-3xl bg-[#b8e0d8]/40 px-4 py-3">
+        <div className="flex -space-x-1.5">
+          {['我', '王', '芳', '陈'].map((n, i) => (
+            <span key={n} className={`flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-[9px] font-bold ${i === 0 ? 'bg-[#282b29] text-[#b8e0d8]' : 'bg-teal-100 text-teal-700'}`}>{n}</span>
+          ))}
+        </div>
+        <span className="text-[11px] font-semibold text-[#0d5048]">同店 4 人共享此清单 · 完成实时同步</span>
+      </div>
+
       {/* 进度 */}
-      <div className="mx-4 mt-4 rounded-3xl bg-white p-4 shadow-[0_8px_24px_-10px_rgba(13,80,72,0.12)]">
+      <div className="mx-4 mt-3 rounded-3xl bg-white p-4 shadow-[0_8px_24px_-10px_rgba(13,80,72,0.12)]">
         <div className="flex items-baseline justify-between">
-          <span className="text-[13px] font-bold text-neutral-900">今日完成度</span>
+          <span className="text-[13px] font-bold text-neutral-900">全店今日完成度</span>
           <span className="font-mono text-[11px] text-teal-700">{doneCount}/{zones.length} 区域</span>
         </div>
         <div className="mt-2.5 flex gap-1">
@@ -119,13 +129,13 @@ export function FiveSScreen() {
       </div>
 
       {/* 区域拍照 */}
-      <ST title="区域拍照上传" note="现场实拍 · 不可上传相册" />
+      <ST title="区域拍照上传" note="谁拍谁打卡 · 全店可见" />
       <div className="space-y-2 px-4">
         {zones.map((z) => {
           const up = photos[z.name]
           return (
             <div key={z.name} className="flex items-center gap-3 rounded-3xl bg-white p-3.5 shadow-[0_8px_24px_-10px_rgba(13,80,72,0.12)]">
-              <button onClick={() => setPhotos({ ...photos, [z.name]: !up })}
+              <button onClick={() => setPhotos(up ? (({ [z.name]: _, ...rest }) => rest)(photos) : { ...photos, [z.name]: '我' })}
                 className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl border-2 ${up ? 'border-transparent bg-[#b8e0d8]/50' : 'border-dashed border-neutral-200 bg-neutral-50'}`}>
                 {up ? <Icon name="check" className="h-5 w-5 text-teal-700" /> : <Icon name="camera" className="h-5 w-5 text-neutral-300" />}
                 <span className={`mt-0.5 text-[8px] ${up ? 'text-teal-700' : 'text-neutral-300'}`}>{up ? '已拍' : '拍照'}</span>
@@ -135,7 +145,7 @@ export function FiveSScreen() {
                 <div className="mt-0.5 text-[10.5px] text-neutral-400">{z.req}</div>
               </div>
               {up
-                ? <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[9.5px] font-bold text-teal-700">14:3{z.name.length} ✓</span>
+                ? <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold ${up === '我' ? 'bg-[#282b29] text-[#b8e0d8]' : 'bg-teal-50 text-teal-700'}`}>{up} 14:3{z.name.length} ✓</span>
                 : <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[9.5px] font-bold text-orange-500">待拍</span>}
             </div>
           )
