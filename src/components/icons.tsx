@@ -28,6 +28,8 @@ const paths: Record<string, string> = {
   msg: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8l-4 4zM8 10h8M8 13.5h5',
   gift: 'M4 10h16v10H4zM2 6h20v4H2zM12 6v14M12 6S9 2.5 7 3.5 8 6 12 6zM12 6s3-3.5 5-2.5S16 6 12 6z',
   ticket: 'M3 8a2 2 0 0 1 0 8v3h18v-3a2 2 0 0 1 0-8V5H3zM13 5v2M13 11v2M13 17v2',
+  camera: 'M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  send: 'M3 11l18-8-8 18-2.5-7.5z',
 }
 
 export function Icon({ name, className = 'h-5 w-5' }: { name: keyof typeof paths; className?: string }) {

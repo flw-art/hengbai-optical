@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PhoneFrame } from './components/phone'
 import { Icon } from './components/icons'
 import { HomeScreen, MallScreen, ProductScreen, BookingScreen, ProgressScreen, ProfileScreen } from './screens/customer'
-import { StaffBoardScreen, TransferScreen, SalesScreen } from './screens/staff'
+import { StaffBoardScreen, FiveSScreen, TransferScreen, ScheduleScreen, LeaveScreen, SalesScreen } from './screens/staff'
 import { ManagerStatsScreen, SuppliesScreen } from './screens/manager'
 import { HqDashboardScreen, CampaignScreen } from './screens/hq'
 
@@ -10,7 +10,7 @@ type RoleId = 'customer' | 'staff' | 'manager' | 'hq'
 
 const roles: { id: RoleId; label: string; desc: string }[] = [
   { id: 'customer', label: '顾客端', desc: '商城 / 支付 / 进度 / 预约' },
-  { id: 'staff', label: '店员端', desc: '预约核销 / 调货 / 业绩' },
+  { id: 'staff', label: '店员端', desc: '预约核销 / 5S / 排班请假 / 业绩' },
   { id: 'manager', label: '店长端', desc: '门店数据 / 耗材 / 设备' },
   { id: 'hq', label: '总部端', desc: '全局看板 / 活动推广' },
 ]
@@ -26,7 +26,10 @@ const screens: Record<RoleId, { id: string; label: string }[]> = {
   ],
   staff: [
     { id: 'board', label: '今日预约看板' },
+    { id: 'fives', label: '5S 清洁打卡' },
     { id: 'transfer', label: '调货申请' },
+    { id: 'schedule', label: '我的排班' },
+    { id: 'leave', label: '请假申请' },
     { id: 'sales', label: '我的业绩' },
   ],
   manager: [
@@ -73,7 +76,10 @@ function ScreenView({ id, go }: { id: string; go: (s: string) => void }) {
     case 'progress': return <ProgressScreen />
     case 'profile': return <ProfileScreen go={go} />
     case 'board': return <StaffBoardScreen />
+    case 'fives': return <FiveSScreen />
     case 'transfer': return <TransferScreen />
+    case 'schedule': return <ScheduleScreen />
+    case 'leave': return <LeaveScreen />
     case 'sales': return <SalesScreen />
     case 'mstats': return <ManagerStatsScreen />
     case 'supplies': return <SuppliesScreen />
@@ -102,7 +108,7 @@ export default function App() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-800 to-teal-600 text-[16px] font-bold text-white shadow-lg shadow-teal-800/25">亨</span>
           <div>
             <h1 className="text-[20px] font-bold tracking-tight">亨柏眼镜 · 小程序一期原型</h1>
-            <p className="mt-0.5 text-[12.5px] text-neutral-500">四个角色 · 12 个核心界面 · 可点击交互演示</p>
+            <p className="mt-0.5 text-[12.5px] text-neutral-500">四个角色 · 16 个核心界面 · 可点击交互演示</p>
           </div>
         </div>
         <div className="flex gap-2">
