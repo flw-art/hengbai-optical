@@ -25,9 +25,10 @@ export function PhoneFrame({ children, footer, viewKey }: { children: ReactNode;
   )
 }
 
-export function NavBar({ title, right }: { title: string; right?: ReactNode }) {
+export function NavBar({ title, right, left }: { title: string; right?: ReactNode; left?: ReactNode }) {
   return (
     <div className="sticky top-0 z-20 flex items-center justify-between bg-[#f2f8f6]/90 px-4 py-2.5 backdrop-blur-md">
+      {left ?? <span className="w-0" />}
       <span className="text-[16px] font-bold tracking-wide text-neutral-900">{title}</span>
       {right}
     </div>

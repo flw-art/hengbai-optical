@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { PhoneFrame } from './components/phone'
 import { Icon } from './components/icons'
 import { HomeScreen, MallScreen, ProductScreen, BookingScreen, ProgressScreen, ProfileScreen } from './screens/customer'
@@ -87,11 +87,11 @@ function TabBar({ active, onSelect, items }: { active: string; onSelect: (id: st
   )
 }
 
-function ScreenView({ id, go }: { id: string; go: (s: string) => void }) {
+function ScreenView({ id, go, back }: { id: string; go: (s: string) => void; back: () => void }) {
   switch (id) {
     case 'home': return <HomeScreen go={go} />
     case 'mall': return <MallScreen go={go} />
-    case 'product': return <ProductScreen go={go} />
+    case 'product': return <ProductScreen go={go} back={back} />
     case 'booking': return <BookingScreen />
     case 'progress': return <ProgressScreen />
     case 'profile': return <ProfileScreen go={go} />
@@ -113,8 +113,10 @@ export default function App() {
   const [role, setRole] = useState<RoleId>('customer')
   const [screen, setScreen] = useState('home')
   const [roleMenu, setRoleMenu] = useState(false)
-  const go = (s: string) => setScreen(s)
-  const switchRole = (r: RoleId) => { setRole(r); setScreen(screens[r][0].id) }
+  const historyRef = useRef<string[]>([])
+  const go = (s: string) => { historyRef.current.push(screen); setScreen(s) }
+  const back = () => setScreen(historyRef.current.pop() ?? screens[role][0].id)
+  const switchRole = (r: RoleId) => { historyRef.current = []; setRole(r); setScreen(screens[r][0].id) }
   const showTabBar = !(role === 'customer' && screen === 'product')
 
   return (
@@ -159,8 +161,8 @@ export default function App() {
         </aside>
 
         {/* 手机框 */}
-        <PhoneFrame viewKey={`${role}-${screen}`} footer={showTabBar ? <TabBar active={screen} onSelect={setScreen} items={roleTabs[role]} /> : undefined}>
-          <ScreenView id={screen} go={go} />
+        <PhoneFrame viewKey={`${role}-${screen}`} footer={showTabBar ? <TabBar active={screen} onSelect={(id) => { historyRef.current = []; setScreen(id) }} items={roleTabs[role]} /> : undefined}>
+          <ScreenView id={screen} go={go} back={back} />
         </PhoneFrame>
 
         {/* 右侧说明 */}

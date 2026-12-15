@@ -211,12 +211,13 @@ export function MallScreen({ go }: { go: (s: string) => void }) {
   )
 }
 
-export function ProductScreen({ go }: { go: (s: string) => void }) {
+export function ProductScreen({ go, back }: { go: (s: string) => void; back: () => void }) {
   const [mode, setMode] = useState<'buy' | 'book'>('buy')
   const [person, setPerson] = useState('')
   return (
     <div className="pb-4">
-      <NavBar title="商品详情" />
+      <NavBar title="商品详情" right={<span className="w-8" />}
+        left={<button onClick={back} className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm"><Icon name="chevron" className="h-4 w-4 rotate-180 text-neutral-700" /></button>} />
       <div className="mx-4 flex h-52 items-center justify-center rounded-3xl bg-gradient-to-br from-teal-200/70 to-teal-50/50">
         <Icon name="glasses" className="h-20 w-20 text-teal-900/45" />
       </div>
